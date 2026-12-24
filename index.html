@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>莜誉 youyu-agent — 本地智能体工作台</title>
+  <meta name="description" content="莜誉是一个运行在本机的智能体工作台：读文件、写代码、查资料、管任务；有星海记忆、工作区技能隔离、Agent 角色卡与会话级 Git 工作树，预设工具不够就现场造工具。数据留在你的电脑里。">
+  <meta name="theme-color" content="#eef5f1">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="莜誉 youyu-agent — 本地智能体工作台">
+  <meta property="og:description" content="你的电脑里，住着一个会自己造工具的 Agent。">
+  <meta property="og:image" content="https://dixiaobai.com/assets/og-cover.png">
+  <meta property="og:url" content="https://dixiaobai.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://dixiaobai.com/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="莜誉 首页">
+        <img src="assets/logo.png" width="34" height="34" alt="">
+        <span class="brand-name">莜誉</span>
+        <span class="brand-en">youyu-agent</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#core">核心机制</a>
+        <a href="#capabilities">能做什么</a>
+        <a href="#local">本地优先</a>
+        <a href="#details">工作台细节</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="nav-cta" href="#start">开始使用</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================== Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-rail" aria-hidden="true">本地智能体工作台</div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-stamp">运行在你的电脑里</span>
+          <h1 id="hero-title">你的电脑里，<br>住着一个会<br>自己造工具的 Agent。</h1>
+          <p class="hero-lede">莜誉是一个本地智能体工作台。读文件、写代码、查资料、管任务；预设工具做不到的事，它会现场写一段程序来解决。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#capabilities">看看它能做什么</a>
+            <a class="btn btn-quiet" href="#local">了解本地优先</a>
+          </div>
+          <p class="hero-platform">Windows x64 桌面版，自带运行环境；不用另装 Node.js 或 .NET。</p>
+        </div>
+
+        <div class="workbench-area" id="workbench" aria-label="莜誉工作台交互演示">
+          <div class="demo-picker" role="group" aria-label="选择演示任务">
+            <span class="demo-caption">点一句，看它怎么做完</span>
+            <button type="button" class="demo-chip" data-demo="report" aria-pressed="true">整理报表</button>
+            <button type="button" class="demo-chip" data-demo="research" aria-pressed="false">调研写简报</button>
+            <button type="button" class="demo-chip" data-demo="slides" aria-pressed="false">生成 PPT</button>
+            <button type="button" class="demo-chip" data-demo="review" aria-pressed="false">审查代码</button>
+          </div>
+
+          <div class="workbench-shell">
+            <article class="workbench" id="workbench-window" data-scenario="report">
+              <div class="wb-top">
+                <div class="wb-brand">
+                  <img src="assets/logo.png" width="24" height="24" alt="">
+                  <span>莜誉</span>
+                </div>
+                <span class="wb-path">~/桌面/工作区</span>
+                <span class="wb-state"><i aria-hidden="true"></i>本地运行</span>
+              </div>
+
+              <div class="wb-chat" id="wb-chat" aria-live="polite">
+                <div class="prompt-row">
+                  <span class="prompt-label">任务</span>
+                  <p id="wb-prompt">把 ~/下载/销售明细.xlsx 按区域汇总，做成一份带图表的 Excel，并总结 3 条结论。</p>
+                </div>
+
+                <div class="trace" id="wb-trace">
+                  <article class="trace-step" style="--i:0">
+                    <span class="step-seal">懂</span>
+                    <div class="step-main">
+                      <div class="step-head"><span class="step-title">先看清要交付什么</span><span class="tool-tag">理解</span></div>
+                      <p class="step-detail">读取表格结构，确认字段和统计口径；把「带图表的 Excel + 3 条结论」设为验收目标。</p>
+                    </div>
+                  </article>
+                  <article class="trace-step" style="--i:1">
+                    <span class="step-seal">读</span>
+                    <div class="step-main">
+                      <div class="step-head"><span class="step-title">读文件，找到关键列</span><span class="tool-tag">fs_list</span><span class="tool-tag">run_code</span></div>
+                      <p class="step-detail">发现 4 个工作表、1.2 万行记录；用 Python 清洗重复行与空值。</p>
+                    </div>
+                  </article>
+                  <article class="trace-step" style="--i:2">
+                    <span class="step-seal">算</span>
+                    <div class="step-main">
+                      <div class="step-head"><span class="step-title">汇总并生成交付物</span><span class="tool-tag">run_code</span><span class="tool-tag">office_write</span></div>
+                      <p class="step-detail">按区域和月份汇总，生成「区域汇总.xlsx」，保留原始数据页与汇总页。</p>
+                    </div>
+                  </article>
+                  <article class="trace-step" style="--i:3">
+                    <span class="step-seal">验</span>
+                    <div class="step-main">
+                      <div class="step-head"><span class="step-title">检查结果，再交付</span><span class="tool-tag">deliver_file</span></div>
+                      <p class="step-detail">核对合计与源表一致，标记最终文件；没有通过的步骤可以回退重来。</p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="answer" id="wb-answer" style="--n:4">
+                  <div class="answer-head">
+                    <span class="seal">答</span>
+                    <span class="answer-label">最终答复</span>
+                    <span class="done-stamp">完成</span>
+                  </div>
+                  <p id="wb-answer-text">已按区域汇总 1.2 万行记录，37 条重复项已剔除。华北增长最快，华东贡献了 42% 的营收。</p>
+                  <div class="files" id="wb-files"><span class="file-chip">区域汇总.xlsx</span></div>
+                </div>
+              </div>
+
+              <div class="wb-composer" aria-hidden="true">
+                <div class="wb-placeholder">描述你要 Agent 做的事情…</div>
+                <div class="wb-bar">
+                  <span class="wb-circle">+</span>
+                  <span class="wb-perm">完全权限</span>
+                  <span class="wb-spacer"></span>
+                  <span class="wb-model">deepseek-v4.1-flash <b>中度</b></span>
+                  <span class="wb-mic">◉</span>
+                  <span class="wb-send">↑</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="context-tube" aria-hidden="true">
+              <span class="tube-readout">18%</span>
+              <span class="tube-body"><i class="tube-fill"></i></span>
+              <span class="tube-label">上下文</span>
+            </div>
+
+            <span class="float-tag float-tag-a" aria-hidden="true">run_code</span>
+            <span class="float-tag float-tag-b" aria-hidden="true">本地语音</span>
+            <span class="float-tag float-tag-c" aria-hidden="true">Git 工作树</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== Manifesto -->
+    <section class="manifesto" aria-labelledby="manifesto-title">
+      <div class="wrap manifesto-grid">
+        <div class="manifesto-lead">
+          <span class="section-seal section-seal--light" aria-hidden="true">理</span>
+          <h2 id="manifesto-title">不把你关进<br>预设的工具清单。</h2>
+          <p>聊天框只是入口。莜誉把文件、终端、代码、网络、记忆和界面连成一张工作台，让模型用真实动作把事做完。</p>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <span class="seal seal--mint" aria-hidden="true">开</span>
+            <div>
+              <h3>原语开放</h3>
+              <p>文件、命令、代码、网络、MCP 等原语对所有角色开放；角色卡只影响提示与工具取舍，不是能力上限。</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="seal seal--mint" aria-hidden="true">造</span>
+            <div>
+              <h3>缺什么，现场造</h3>
+              <p>写一段 Python 或 Node.js 解决问题；跑通的方案可以沉淀为插件、技能或规则，下次开机还在。</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="seal seal--mint" aria-hidden="true">退</span>
+            <div>
+              <h3>每一步可回退</h3>
+              <p>文件改动进入编辑台账，命令、截图和插件安装都有记录。做错了能撤销，做完了看得见依据。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== Core mechanisms -->
+    <section class="section core" id="core" aria-labelledby="core-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-seal" aria-hidden="true">核</span>
+          <div>
+            <h2 id="core-title">真正的本事，<br>藏在四个核心机制里。</h2>
+            <p class="lede">会调工具只是表层。记忆怎样长出来、技能如何按项目隔离、角色卡如何影响判断、代码改动在哪里隔离——这些决定 Agent 能不能长期可靠地工作。</p>
+          </div>
+        </div>
+
+        <div class="core-grid">
+          <!-- 记忆星海 -->
+          <article class="core-card core-memory">
+            <div class="core-copy">
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">忆</span>记忆星海</span>
+              <h3>记忆不是列表，<br>是一片能看见联系的星海。</h3>
+              <p>每条长期记忆是一颗星，类型、标签和相互联系画成星座。左键平移、右键旋转、滚轮缩放；点一颗星，就打开它的记忆卡片。</p>
+              <ul class="core-list">
+                <li><strong>候选先审核</strong>：新记忆先进入待确认收件箱，由你确认后才进入长期记忆。</li>
+                <li><strong>七种类型与联系</strong>：事实、偏好、事件、洞察、摘要、产物、规则；支持标签、联系、编辑与删除，筛选时命中星会点亮，其余淡出。</li>
+              </ul>
+            </div>
+            <div class="sea-stage">
+              <canvas id="memory-sea-demo" role="img" aria-label="记忆星海交互演示：星点代表长期记忆，连线代表记忆之间的联系。可拖动视角并点击星点查看示例记忆卡片。"></canvas>
+              <div class="sea-meta" aria-hidden="true"><span><i></i>长期记忆星图</span><span>16 条示例记忆</span></div>
+              <div class="sea-toolbar">
+                <span>左键平移 · 右键旋转 · 滚轮缩放</span>
+                <button type="button" id="sea-sample">看一颗星</button>
+                <button type="button" id="sea-tidy">归位</button>
+              </div>
+              <div class="sea-card" id="sea-card" hidden>
+                <div class="sea-card-head">
+                  <span class="sea-kind" id="sea-kind">偏好</span>
+                  <button type="button" id="sea-card-close" aria-label="关闭记忆卡片">✕</button>
+                </div>
+                <p id="sea-text"></p>
+                <div class="sea-tags" id="sea-tags"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 工作区技能隔离 -->
+          <article class="core-card core-skills">
+            <div class="core-copy">
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">技</span>工作区技能隔离</span>
+              <h3>同一套方法，<br>不串到别的项目。</h3>
+              <p>技能分「全局」和「工作区」两个作用域，各自保存启用状态。全局技能对所有工作区生效；工作区专属技能只在该目录下可见、可读。</p>
+              <ul class="core-list">
+                <li>技能中心与能力工坊按作用域分开管理，开关只影响当前作用域，下一个任务生效。</li>
+                <li>系统提示里只列启用技能的摘要，完整正文用 <code>skill_read</code> 按需读取。</li>
+              </ul>
+            </div>
+            <div class="scope-board" aria-hidden="true">
+              <div class="scope-global">
+                <div class="scope-title"><span class="scope-dot"></span>全局作用域</div>
+                <div class="scope-chips"><span class="scope-chip on">写周报</span><span class="scope-chip on">代码审查</span></div>
+                <small>所有工作区共享</small>
+              </div>
+              <div class="scope-split">
+                <div class="scope-lane">
+                  <div class="lane-title"><strong>工作区 A</strong><small>训练</small></div>
+                  <div class="scope-chips"><span class="scope-chip on">本地助手</span><span class="scope-chip on">写周报</span></div>
+                  <p>专属技能 · 已启用</p>
+                </div>
+                <div class="scope-lane scope-lane--muted">
+                  <div class="lane-title"><strong>工作区 B</strong><small>写作</small></div>
+                  <div class="scope-chips"><span class="scope-chip blocked">本地助手</span><span class="scope-chip on">写作润色</span></div>
+                  <p>不继承 A 的专属技能</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Agent 角色卡 -->
+          <article class="core-card core-roles">
+            <div class="core-copy">
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">角</span>Agent 角色卡</span>
+              <h3>换一张卡，<br>换一套做事方式。</h3>
+              <p>角色卡写清身份、原则、推理习惯与输出风格，还能附带工具倾向和步数上限。内置五张卡，也可以用一份 Markdown 自建角色。</p>
+              <ul class="core-list">
+                <li><strong>策略而非枷锁</strong>：角色卡的 allow / deny 只影响提示与专用工具取舍，原语仍对所有角色开放；真正的边界由会话权限决定。</li>
+                <li><strong>可配置的边界</strong>：支持 <code>toolPolicy</code>、只读命令模式、<code>maxSteps</code> 与 <code>outputStyle</code>。</li>
+              </ul>
+            </div>
+            <div class="role-board" aria-hidden="true">
+              <div class="role-pills">
+                <span class="role-pill active">审查 <small>reviewer</small></span>
+                <span class="role-pill">通用 <small>general</small></span>
+                <span class="role-pill">调研 <small>researcher</small></span>
+                <span class="role-pill">工程 <small>coder</small></span>
+                <span class="role-pill">插件工坊 <small>plugin-smith</small></span>
+              </div>
+              <div class="role-sheet">
+                <div class="role-sheet-head">
+                  <span class="role-seal">审</span>
+                  <div><strong>reviewer · 审查专员</strong><small>只读审查 · 只读命令跑测试 · 最多 25 步</small></div>
+                </div>
+                <p>找出问题并给出可复现的证据，不负责修复；禁止改文件，也不改测试断言。</p>
+                <div class="rule-row"><span class="rule-key allow">allow</span><code>fs_read</code><code>fs_list</code><code>command_run</code></div>
+                <div class="rule-row"><span class="rule-key deny">deny</span><code>fs_write</code><code>fs_delete</code><code>edit_rollback</code></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Git 工作树 -->
+          <article class="core-card core-worktree">
+            <div class="core-copy">
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">树</span>会话级 Git 工作树</span>
+              <h3>一个会话，<br>一棵独立工作树。</h3>
+              <p>为当前会话创建独立分支和隔离目录，Agent 之后的读写与命令都在那里执行；源工作区保持干净，未提交改动和未跟踪文件不会被带过去。</p>
+              <ul class="core-list">
+                <li>输入框上方常驻显示当前分支与路径，可随时退出回到原工作区；有会话在用或任务运行中时不会误切。</li>
+                <li>移除只删干净的检出目录，分支和提交保留；有未提交改动或未跟踪文件会拒绝移除。</li>
+                <li>当前目录还不是 Git 仓库？可一键初始化仓库，把未被忽略的文件做成首个提交。</li>
+              </ul>
+            </div>
+            <div class="worktree-visual" aria-hidden="true">
+              <div class="wt-main">
+                <span class="wt-dot"></span><code>main</code><span>源工作区</span><em>保持原样</em>
+              </div>
+              <div class="wt-branch-line"><i></i><i></i></div>
+              <div class="wt-lane">
+                <div class="wt-head"><span class="wt-dot wt-dot--live"></span><code>youyu-7c2a</code><span>独立分支</span><em>当前会话</em></div>
+                <div class="wt-path"><span>运行目录</span><code>.youyu/worktrees/youyu-7c2a</code></div>
+                <div class="wt-session">
+                  <span class="wt-run"><i></i>运行中</span>
+                  <span>读文件 → 改代码 → 跑测试</span>
+                </div>
+                <div class="wt-guards">
+                  <span>源目录未提交改动</span><b>不复制</b>
+                  <span>脏工作树</span><b>拒绝移除</b>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== Capabilities -->
+    <section class="section cap-section" id="capabilities" aria-labelledby="cap-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-seal" aria-hidden="true">能</span>
+          <div>
+            <h2 id="cap-title">从整理一份表格，<br>到替你把事情做完。</h2>
+            <p class="lede">不是只能回答问题的对话框。莜誉能看到文件、运行代码、管理后台任务，也能按需派子智能体并行工作。</p>
+          </div>
+        </div>
+
+        <div class="cap-shell">
+          <div class="cap-tabs" role="tablist" aria-label="能力分类">
+            <button type="button" class="cap-tab" role="tab" id="cap-tab-files" aria-controls="cap-panel-files" aria-selected="true" data-cap="files">
+              <span class="tab-seal" aria-hidden="true">文</span>
+              <span class="tab-copy"><strong>文件与代码</strong><small>读、改、运行、验证</small></span>
+            </button>
+            <button type="button" class="cap-tab" role="tab" id="cap-tab-research" aria-controls="cap-panel-research" aria-selected="false" data-cap="research" tabindex="-1">
+              <span class="tab-seal" aria-hidden="true">研</span>
+              <span class="tab-copy"><strong>调研与交付</strong><small>搜索、抓取、生成文件</small></span>
+            </button>
+            <button type="button" class="cap-tab" role="tab" id="cap-tab-memory" aria-controls="cap-panel-memory" aria-selected="false" data-cap="memory" tabindex="-1">
+              <span class="tab-seal" aria-hidden="true">记</span>
+              <span class="tab-copy"><strong>记忆与协作</strong><small>记得住，也分得清</small></span>
+            </button>
+            <button type="button" class="cap-tab" role="tab" id="cap-tab-extend" aria-controls="cap-panel-extend" aria-selected="false" data-cap="extend" tabindex="-1">
+              <span class="tab-seal" aria-hidden="true">扩</span>
+              <span class="tab-copy"><strong>扩展与工作台</strong><small>缺工具，自己长</small></span>
+            </button>
+          </div>
+
+          <div class="cap-panels">
+            <section class="cap-panel" id="cap-panel-files" role="tabpanel" aria-labelledby="cap-tab-files" data-panel="files">
+              <h3>读到真实文件，改到能跑为止</h3>
+              <p>在工作目录里读写、局部替换、解压、运行脚本和命令。改坏了可以按批次撤销，重要操作留下检查点；每一步都记进会话轨迹。</p>
+              <div class="tool-chips" aria-label="相关工具">
+                <span class="tool-chip"><code>fs_read</code>读文件</span>
+                <span class="tool-chip"><code>str_replace</code>局部替换</span>
+                <span class="tool-chip"><code>run_code</code>写脚本执行</span>
+                <span class="tool-chip"><code>command_run</code>终端命令</span>
+                <span class="tool-chip"><code>checkpoint</code>检查点</span>
+                <span class="tool-chip"><code>edit_rollback</code>撤销改动</span>
+              </div>
+              <div class="flow-strip" aria-label="示例流程">
+                <span class="flow-label">一次典型改动</span>
+                <span class="flow-step"><b>懂</b>读文件</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>改</b>局部替换</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>跑</b>脚本验证</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>退</b>失败就回退</span>
+              </div>
+            </section>
+
+            <section class="cap-panel" id="cap-panel-research" role="tabpanel" aria-labelledby="cap-tab-research" data-panel="research" hidden>
+              <h3>查得到来源，交得出文件</h3>
+              <p>联网搜索、抓取正文、用无头浏览器渲染动态页面；调研结果可以落成 Markdown 简报，也能直接生成 Excel、Word、PowerPoint 或 PDF。</p>
+              <div class="tool-chips" aria-label="相关工具">
+                <span class="tool-chip"><code>web_search</code>联网搜索</span>
+                <span class="tool-chip"><code>fetch_url</code>抓取正文</span>
+                <span class="tool-chip"><code>browser_fetch</code>渲染页面</span>
+                <span class="tool-chip"><code>office_write</code>生成 Office</span>
+                <span class="tool-chip"><code>deliver_file</code>标记交付</span>
+              </div>
+              <div class="flow-strip" aria-label="示例流程">
+                <span class="flow-label">一次典型调研</span>
+                <span class="flow-step"><b>搜</b>找资料</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>抓</b>读正文</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>核</b>交叉验证</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>交</b>生成文件</span>
+              </div>
+            </section>
+
+            <section class="cap-panel" id="cap-panel-memory" role="tabpanel" aria-labelledby="cap-tab-memory" data-panel="memory" hidden>
+              <h3>记得住偏好，也分得清边界</h3>
+              <p>长期记忆由你确认后才生效；全球、工作区与会话各有作用域。复杂任务可以拆给多个子智能体并行处理，再把结果收回汇总。</p>
+              <div class="tool-chips" aria-label="相关工具">
+                <span class="tool-chip"><code>memory_search</code>检索记忆</span>
+                <span class="tool-chip"><code>memory_write</code>写入记忆</span>
+                <span class="tool-chip"><code>memory_propose</code>待确认候选</span>
+                <span class="tool-chip"><code>session_recall</code>跨会话摘要</span>
+                <span class="tool-chip"><code>spawn_subagent</code>派发子智能体</span>
+                <span class="tool-chip"><code>wait_subagent</code>取回结果</span>
+              </div>
+              <div class="flow-strip" aria-label="示例流程">
+                <span class="flow-label">一次并行协作</span>
+                <span class="flow-step"><b>记</b>用户偏好</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>拆</b>子任务</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>并</b>子智能体并行</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>合</b>汇总交付</span>
+              </div>
+            </section>
+
+            <section class="cap-panel" id="cap-panel-extend" role="tabpanel" aria-labelledby="cap-tab-extend" data-panel="extend" hidden>
+              <h3>工具不够用，就把它变成新能力</h3>
+              <p>一个插件文件就能加新工具，技能包用来沉淀方法，MCP 连接外部服务。能力工坊里能看清当前真正可调用的工具与启用状态。</p>
+              <div class="tool-chips" aria-label="相关工具">
+                <span class="tool-chip"><code>plugin_install</code>写插件</span>
+                <span class="tool-chip"><code>skill_list</code> / <code>skill_read</code>技能包</span>
+                <span class="tool-chip"><code>MCP</code>外部服务</span>
+                <span class="tool-chip"><code>tool_search</code>查参数</span>
+                <span class="tool-chip"><code>Git 工作树</code>隔离修改</span>
+                <span class="tool-chip"><code>本地语音</code>听写输入</span>
+              </div>
+              <div class="flow-strip" aria-label="示例流程">
+                <span class="flow-label">一次能力扩展</span>
+                <span class="flow-step"><b>缺</b>发现工具缺口</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>写</b>现场写插件</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>载</b>下次启动加载</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>看</b>能力工坊可见</span>
+              </div>
+            </section>
+          </div>
+        </div>
+        <p class="cap-note">开箱可用 40+ 工具，具体清单随已启用插件、MCP 与当前授权范围变化。</p>
+      </div>
+    </section>
+
+    <!-- ====================================================== Local first -->
+    <section class="local" id="local" aria-labelledby="local-title">
+      <div class="wrap local-grid">
+        <div class="local-copy">
+          <div class="section-head section-head--compact">
+            <span class="section-seal" aria-hidden="true">守</span>
+            <div>
+              <h2 id="local-title">很能干，<br>但不越界。</h2>
+            </div>
+          </div>
+          <p class="local-lede">莜誉只在你授权的目录里行动。权限分三档，从只读、工作区修改到完全权限；每个会话都能单独选择，还能把写入范围钉在指定目录里。</p>
+          <div class="perm-row" aria-label="权限档位">
+            <span class="perm"><i aria-hidden="true"></i>仅可查看</span>
+            <span class="perm"><i aria-hidden="true"></i>工作区内修改</span>
+            <span class="perm perm--full"><i aria-hidden="true"></i>完全权限</span>
+          </div>
+          <p class="local-sub">会话、记忆、改动台账、本地语音和界面服务都留在这台电脑上。</p>
+
+          <div class="local-facts">
+            <div class="local-fact"><strong>127.0.0.1</strong><span>本地界面只监听回环地址</span></div>
+            <div class="local-fact"><strong>0 个</strong><span>npm 运行时依赖</span></div>
+            <div class="local-fact"><strong>本地</strong><span>SenseVoice 语音转写</span></div>
+          </div>
+
+          <p class="privacy-note"><strong>说清楚一点：</strong>调用你自己配置的模型服务时，对话会按所选服务商发送；检索等联网工具也只在你使用时发出请求。除此之外，莜誉不替你中转或托管数据。</p>
+        </div>
+
+        <div class="local-visual">
+          <div class="boundary" role="img" aria-label="本机边界示意图：文件、终端、记忆、改动台账、本地语音和工作树都在你的电脑里；只有你配置的模型接口需要联网">
+            <span class="boundary-ring boundary-ring--outer" aria-hidden="true"></span>
+            <span class="boundary-ring boundary-ring--inner" aria-hidden="true"></span>
+            <div class="boundary-core">
+              <img src="assets/logo.png" width="36" height="36" alt="">
+              <strong>莜誉</strong>
+              <span>本机运行</span>
+            </div>
+            <span class="orbit-node node-files">文件</span>
+            <span class="orbit-node node-terminal">终端</span>
+            <span class="orbit-node node-memory">记忆</span>
+            <span class="orbit-node node-ledger">改动台账</span>
+            <span class="orbit-node node-voice">本地语音</span>
+            <span class="orbit-node node-tree">工作树</span>
+            <span class="orbit-node orbit-node--external node-api">模型 API</span>
+          </div>
+          <p class="boundary-legend"><i aria-hidden="true"></i>圈内都在本机；只有「模型 API」按你的配置联网</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== Details -->
+    <section class="section details" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-seal" aria-hidden="true">细</span>
+          <div>
+            <h2 id="details-title">桌面上的小细节，<br>都是为了不打断你。</h2>
+            <p class="lede">从开口输入到后台驻留，再到输入框里的快捷操作，莜誉把常用的动作收进界面里。</p>
+          </div>
+        </div>
+
+        <div class="detail-board">
+          <article class="detail-item">
+            <div class="viz viz-voice" aria-hidden="true">
+              <div class="voice-demo">
+                <div class="wave-bars">
+                  <i style="--h:32%;--d:0ms"></i><i style="--h:58%;--d:120ms"></i><i style="--h:84%;--d:240ms"></i><i style="--h:46%;--d:60ms"></i><i style="--h:92%;--d:180ms"></i><i style="--h:64%;--d:300ms"></i><i style="--h:38%;--d:90ms"></i><i style="--h:74%;--d:210ms"></i><i style="--h:50%;--d:30ms"></i><i style="--h:88%;--d:150ms"></i><i style="--h:42%;--d:270ms"></i><i style="--h:66%;--d:390ms"></i><i style="--h:34%;--d:110ms"></i><i style="--h:78%;--d:230ms"></i><i style="--h:52%;--d:330ms"></i><i style="--h:40%;--d:45ms"></i>
+                </div>
+                <p class="voice-line">把这份周报整理成三点。</p>
+                <span class="voice-meta"><i></i>本地转写 · 正在写入输入框</span>
+              </div>
+            </div>
+            <h3>开口说，直接写进输入框</h3>
+            <p>本地 SenseVoiceSmall 与 Silero VAD 处理录音转写，音频只在你的电脑里处理；识别完成后直接插入光标位置。</p>
+          </article>
+
+          <article class="detail-item">
+            <div class="viz viz-tray" aria-hidden="true">
+              <div class="tray-demo">
+                <div class="tray-window">
+                  <span class="tray-win-top"><i></i>莜誉 · 整理报表</span>
+                  <span class="tray-win-line"></span>
+                  <span class="tray-win-line tray-win-line--short"></span>
+                </div>
+                <span class="tray-arrow"><i></i><i></i></span>
+                <div class="tray-pill">
+                  <img src="assets/logo.png" width="20" height="20" alt="">
+                  <span>仍在后台运行</span>
+                  <b></b>
+                </div>
+              </div>
+            </div>
+            <h3>关掉窗口，任务不中断</h3>
+            <p>关闭或最小化窗口会收起到系统托盘，后台服务、子智能体与长任务继续跑；右键托盘图标选择「显示莜誉」或「退出莜誉」。</p>
+          </article>
+
+          <article class="detail-item">
+            <div class="viz viz-keys" aria-hidden="true">
+              <div class="key-board">
+                <div class="key-row"><kbd>@</kbd><span>引用工作区文件</span></div>
+                <div class="key-row"><kbd>/</kbd><span>截断历史、压缩上下文</span></div>
+                <div class="key-row"><kbd>+</kbd><span>附件、技能包与日志</span></div>
+              </div>
+            </div>
+            <h3>输入框里的快捷键</h3>
+            <p>手动输入 @ 弹出文件抽屉，点文件把路径写回输入框；输入 / 调出指令，选中即执行，不打断输入节奏。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <span class="section-seal" aria-hidden="true">问</span>
+          <h2 id="faq-title">第一次了解莜誉？<br>从这里开始。</h2>
+          <p>几个最常见的问题，先说清楚边界，再谈能力。</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>莜誉和普通聊天机器人有什么不同？</summary>
+            <div class="faq-answer">它能读写工作区文件、执行脚本、管理后台任务，并把过程与改动记录在会话轨迹里；不只是给出建议，而是把结果落成可检查的文件。</div>
+          </details>
+          <details>
+            <summary>必须联网吗？</summary>
+            <div class="faq-answer">调用模型需要按你配置的服务商联网；检索或交付若用到网络工具也会联网。文件读写、本地语音、会话记忆与改动台账都在本机完成；也可以用离线 Mock 模式先体验流程。</div>
+          </details>
+          <details>
+            <summary>数据会上传吗？</summary>
+            <div class="faq-answer">不会由莜誉上传到第三方。会话、记忆、技能和密钥配置都在本机；只有你主动使用模型、搜索或 MCP 时，必要请求才会按你的配置发出。</div>
+          </details>
+          <details>
+            <summary>需要安装 Node.js 或 .NET 吗？</summary>
+            <div class="faq-answer">桌面分发包自带 Node 24 与 .NET 运行时，是 Windows x64 单文件启动器，不需要另装；浏览器版使用项目内的 <code>runtime/node</code>。</div>
+          </details>
+          <details>
+            <summary>不同项目的记忆和技能会混在一起吗？</summary>
+            <div class="faq-answer">不会按文件名硬拼。技能分全局与工作区作用域，专属技能只在所属工作区可见可读；记忆按全局、工作区、会话分层，新候选先进入待确认收件箱。角色卡只提供策略建议，真正的读写边界仍由会话权限和工作区白名单决定；需要隔离改动时，再为会话开一棵 Git 工作树。</div>
+          </details>
+          <details>
+            <summary>可以接自己的模型和工具吗？</summary>
+            <div class="faq-answer">可以。在「设置 → 模型」里配置兼容的提供商；用 <code>data/plugins</code> 写插件、技能包沉淀方法，也可以接入 MCP 服务。</div>
+          </details>
+          <details>
+            <summary>支持哪些系统？</summary>
+            <div class="faq-answer">当前桌面壳面向 Windows x64（WPF + WebView2），本地语音也是 Windows x64 方案；浏览器界面只监听本机回环地址。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== Start -->
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="start-watermark" aria-hidden="true">莜</div>
+      <div class="wrap start-grid">
+        <div class="start-copy">
+          <span class="section-seal section-seal--light" aria-hidden="true">始</span>
+          <h2 id="start-title">把它放到<br>你的桌面上。</h2>
+          <p>桌面版面向 Windows x64，通过完整目录分发；双击启动器即可打开界面，没有控制台窗口，关闭或最小化会留在系统托盘继续跑任务。</p>
+          <ol class="steps">
+            <li>
+              <span class="step-no">1</span>
+              <div><strong>准备完整目录</strong><p>把包含启动器、界面与运行时的 <code>youyu-agent</code> 文件夹放在任一位置。</p></div>
+            </li>
+            <li>
+              <span class="step-no">2</span>
+              <div><strong>双击启动</strong><p>运行 <code>youyu-agent.exe</code>。首次打开若还没配置模型，界面会给出提示。</p></div>
+            </li>
+            <li>
+              <span class="step-no">3</span>
+              <div><strong>连上你的模型</strong><p>在「设置 → 模型」填入提供商与 API Key，开始派第一个任务。</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="start-panel">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span>也可以从命令行启动浏览器版</span>
+              <button type="button" class="copy-btn" id="copy-command" data-copied="false">复制命令</button>
+            </div>
+            <pre><code><span class="tok-cmt"># 在 youyu-agent 目录中执行</span>
+<span class="tok-cmd">.\runtime\node\node.exe</span> --experimental-strip-types ui\server.mjs
+
+<span class="tok-cmt"># 然后打开</span>
+http://127.0.0.1:7788</code></pre>
+          </div>
+          <div class="start-note">
+            <span class="seal seal--mint" aria-hidden="true">记</span>
+            <p>思维与工具调用过程都保存在本地会话里；浏览器版默认只监听 <code>127.0.0.1</code>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand brand--footer" href="#top" aria-label="回到顶部">
+        <img src="assets/logo.png" width="28" height="28" alt="">
+        <span class="brand-name">莜誉</span>
+      </a>
+      <p class="footer-tagline">你的 Agent，你的界面。</p>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#core">核心机制</a>
+        <a href="#capabilities">能做什么</a>
+        <a href="#local">本地优先</a>
+        <a href="#faq">常见问题</a>
+        <a href="#start">开始使用</a>
+      </nav>
+      <p class="footer-copy">© 2026 莜誉 youyu-agent</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
