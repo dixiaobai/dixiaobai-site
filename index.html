@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>莜誉 youyu-agent — 本地智能体工作台</title>
-  <meta name="description" content="莜誉是一个运行在本机的智能体工作台：读文件、写代码、查资料、管任务；有星海记忆、工作区技能隔离、Agent 角色卡与会话级 Git 工作树，预设工具不够就现场造工具。数据留在你的电脑里。">
+  <meta name="description" content="莜誉是一个运行在本机的智能体工作台：读写文件、运行代码、真实浏览器预览、共享任务板分工；记忆候选先审核，记忆可整理合并与回收站恢复，数据留在你的电脑里。">
   <meta name="theme-color" content="#eef5f1">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="莜誉 youyu-agent — 本地智能体工作台">
-  <meta property="og:description" content="你的电脑里，住着一个会自己造工具的 Agent。">
+  <meta property="og:description" content="你的电脑里，住着一个会自己造工具、也会整理记忆的 Agent。">
   <meta property="og:image" content="https://dixiaobai.com/assets/og-cover.png">
   <meta property="og:url" content="https://dixiaobai.com/">
   <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +45,7 @@
         <div class="hero-copy">
           <span class="hero-stamp">运行在你的电脑里</span>
           <h1 id="hero-title">你的电脑里，<br>住着一个会<br>自己造工具的 Agent。</h1>
-          <p class="hero-lede">莜誉是一个本地智能体工作台。读文件、写代码、查资料、管任务；预设工具做不到的事，它会现场写一段程序来解决。</p>
+          <p class="hero-lede">莜誉是一个本地智能体工作台。读文件、写代码、查资料、管任务；记忆会整理合并并经过你的审核，复杂任务能分给子智能体和共享任务板；预设工具做不到的事，它会现场写一段程序来解决。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#capabilities">看看它能做什么</a>
             <a class="btn btn-quiet" href="#local">了解本地优先</a>
@@ -140,9 +140,9 @@
               <span class="tube-label">上下文</span>
             </div>
 
-            <span class="float-tag float-tag-a" aria-hidden="true">run_code</span>
-            <span class="float-tag float-tag-b" aria-hidden="true">本地语音</span>
-            <span class="float-tag float-tag-c" aria-hidden="true">Git 工作树</span>
+            <span class="float-tag float-tag-a" aria-hidden="true">browser_preview</span>
+            <span class="float-tag float-tag-b" aria-hidden="true">记忆整理</span>
+            <span class="float-tag float-tag-c" aria-hidden="true">共享任务板</span>
           </div>
         </div>
       </div>
@@ -188,8 +188,8 @@
         <div class="section-head">
           <span class="section-seal" aria-hidden="true">核</span>
           <div>
-            <h2 id="core-title">真正的本事，<br>藏在四个核心机制里。</h2>
-            <p class="lede">会调工具只是表层。记忆怎样长出来、技能如何按项目隔离、角色卡如何影响判断、代码改动在哪里隔离——这些决定 Agent 能不能长期可靠地工作。</p>
+            <h2 id="core-title">真正的本事，<br>藏在六个核心机制里。</h2>
+            <p class="lede">会调工具只是表层。记忆怎样审核、整理和回滚，技能如何按项目隔离，多个智能体如何分工，检察官如何复盘并把问题交回修复——这些决定 Agent 能不能长期可靠地工作。</p>
           </div>
         </div>
 
@@ -201,7 +201,8 @@
               <h3>记忆不是列表，<br>是一片能看见联系的星海。</h3>
               <p>每条长期记忆是一颗星，类型、标签和相互联系画成星座。左键平移、右键旋转、滚轮缩放；点一颗星，就打开它的记忆卡片。</p>
               <ul class="core-list">
-                <li><strong>候选先审核</strong>：新记忆先进入待确认收件箱，由你确认后才进入长期记忆。</li>
+                <li><strong>候选先审核</strong>：Agent、检察官和跨工作区复盘提出的全局记忆先进入独立候选区，批准后才写入全局记忆；被拒绝的候选进入回收站。</li>
+                <li><strong>记忆会整理</strong>：重复记忆自动合并，相似记忆可归纳成主题；合并结果写回全局记忆，原始来源进入回收站，回滚时完整恢复。</li>
                 <li><strong>七种类型与联系</strong>：事实、偏好、事件、洞察、摘要、产物、规则；支持标签、联系、编辑与删除，筛选时命中星会点亮，其余淡出。</li>
               </ul>
             </div>
@@ -318,6 +319,79 @@
               </div>
             </div>
           </article>
+
+          <!-- 检察官与持续复盘 -->
+          <article class="core-card core-inspector">
+            <div class="core-copy">
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">检</span>检察官与持续复盘</span>
+              <h3>它不直接动手，<br>负责看见问题、提出修复。</h3>
+              <p>检察官在后台观察任务过程，记录异常与提醒，生成复盘报告和修复请求；真正修复前，由你确认并进入独立的修复模式。</p>
+              <ul class="core-list">
+                <li><strong>诊断与修复分离</strong>：检察官只诊断和提交请求；修复模式按“复现 → 修复 → 自测 → 报告”执行，不批准自己的修复。</li>
+                <li><strong>跨工作区复盘</strong>：反复出现的失败模式与共同经验进入全局候选，低风险候选可在工作区试用，指标变差时自动回滚。</li>
+                <li><strong>代码库记忆与验收</strong>：沉淀技术栈、项目约定和交付检查清单，任务收尾前按检查项核对。</li>
+              </ul>
+            </div>
+            <div class="inspector-visual" aria-hidden="true">
+              <div class="insp-head">
+                <span class="insp-seal">检</span>
+                <div><strong>今日复盘</strong><small>只诊断，不直接改文件</small></div>
+                <span class="insp-tag">3 条待看</span>
+              </div>
+              <div class="insp-row">
+                <span class="insp-dot insp-dot--warn"></span>
+                <div><strong>重复读取同一文件</strong><small>同类调用 ×4 · 建议先查改动台账</small></div>
+                <em>已记录</em>
+              </div>
+              <div class="insp-row">
+                <span class="insp-dot insp-dot--ok"></span>
+                <div><strong>跨工作区反复失败</strong><small>2 个工作区出现参数校验失败</small></div>
+                <em>全局候选</em>
+              </div>
+              <div class="insp-row insp-row--pending">
+                <span class="insp-dot"></span>
+                <div><strong>交付前漏掉验收检查</strong><small>已生成修复请求，等待确认</small></div>
+                <em>待确认</em>
+              </div>
+              <div class="insp-foot">
+                <span>已勾选 1 项</span>
+                <b>启动修复模式 →</b>
+              </div>
+            </div>
+          </article>
+
+          <!-- 共享任务板 -->
+          <article class="core-card core-board">
+            <div class="core-copy">
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">板</span>共享任务板</span>
+              <h3>多个子智能体，<br>在同一块板上分工。</h3>
+              <p>复杂任务拆成多个子任务时，主 Agent 和所有子智能体共用一块任务板，谁在做什么、做到哪一步，一眼可见。</p>
+              <ul class="core-list">
+                <li>用 <code>board_create</code> 拆任务，子智能体用 <code>board_claim</code> 认领、<code>board_update</code> 同步进展。</li>
+                <li>已被认领的任务不会被抢；完成、阻塞和备注都留在板上，派发前先看板避免重复劳动。</li>
+                <li>在设置里按需开启；简单任务不必为了用板而硬拆。</li>
+              </ul>
+            </div>
+            <div class="board-visual" aria-hidden="true">
+              <div class="board-head"><span>共享任务板</span><small>3 个任务 · 2 人在做</small></div>
+              <div class="board-task">
+                <span class="board-id">T1</span>
+                <div><strong>整理数据与报表</strong><small>主 Agent · 进行中</small></div>
+                <span class="board-status doing">doing</span>
+              </div>
+              <div class="board-task">
+                <span class="board-id">T2</span>
+                <div><strong>核对页面与截图</strong><small>子智能体 A · 已完成</small></div>
+                <span class="board-status done">done</span>
+              </div>
+              <div class="board-task">
+                <span class="board-id">T3</span>
+                <div><strong>补充自动化测试</strong><small>子智能体 B · 等待认领</small></div>
+                <span class="board-status todo">todo</span>
+              </div>
+              <div class="board-foot">同一块板 · 进度实时同步 · 认领冲突受保护</div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -356,12 +430,14 @@
           <div class="cap-panels">
             <section class="cap-panel" id="cap-panel-files" role="tabpanel" aria-labelledby="cap-tab-files" data-panel="files">
               <h3>读到真实文件，改到能跑为止</h3>
-              <p>在工作目录里读写、局部替换、解压、运行脚本和命令。改坏了可以按批次撤销，重要操作留下检查点；每一步都记进会话轨迹。</p>
+              <p>在工作目录里读写、局部替换、解压、运行脚本和命令。改坏了可以按批次撤销，重要操作留下检查点；前端页面还能在无头浏览器里真实打开、点按检查、看控制台并截图。</p>
               <div class="tool-chips" aria-label="相关工具">
                 <span class="tool-chip"><code>fs_read</code>读文件</span>
                 <span class="tool-chip"><code>str_replace</code>局部替换</span>
                 <span class="tool-chip"><code>run_code</code>写脚本执行</span>
                 <span class="tool-chip"><code>command_run</code>终端命令</span>
+                <span class="tool-chip"><code>browser_preview_open</code>真实预览</span>
+                <span class="tool-chip"><code>browser_preview_screenshot</code>页面截图</span>
                 <span class="tool-chip"><code>checkpoint</code>检查点</span>
                 <span class="tool-chip"><code>edit_rollback</code>撤销改动</span>
               </div>
@@ -370,19 +446,21 @@
                 <span class="flow-step"><b>懂</b>读文件</span><span class="flow-arrow" aria-hidden="true">→</span>
                 <span class="flow-step"><b>改</b>局部替换</span><span class="flow-arrow" aria-hidden="true">→</span>
                 <span class="flow-step"><b>跑</b>脚本验证</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>看</b>浏览器预览</span><span class="flow-arrow" aria-hidden="true">→</span>
                 <span class="flow-step"><b>退</b>失败就回退</span>
               </div>
             </section>
 
             <section class="cap-panel" id="cap-panel-research" role="tabpanel" aria-labelledby="cap-tab-research" data-panel="research" hidden>
               <h3>查得到来源，交得出文件</h3>
-              <p>联网搜索、抓取正文、用无头浏览器渲染动态页面；调研结果可以落成 Markdown 简报，也能直接生成 Excel、Word、PowerPoint 或 PDF。</p>
+              <p>联网搜索、抓取正文、用无头浏览器渲染动态页面；调研结果可以落成 Markdown 简报，也能直接生成 Excel、Word、PowerPoint 或 PDF，并在收尾前按验收清单核对交付物。</p>
               <div class="tool-chips" aria-label="相关工具">
                 <span class="tool-chip"><code>web_search</code>联网搜索</span>
                 <span class="tool-chip"><code>fetch_url</code>抓取正文</span>
-                <span class="tool-chip"><code>browser_fetch</code>渲染页面</span>
+                <span class="tool-chip"><code>browser_preview_open</code>渲染页面</span>
                 <span class="tool-chip"><code>office_write</code>生成 Office</span>
                 <span class="tool-chip"><code>deliver_file</code>标记交付</span>
+                <span class="tool-chip"><code>代码库记忆</code>验收检查</span>
               </div>
               <div class="flow-strip" aria-label="示例流程">
                 <span class="flow-label">一次典型调研</span>
@@ -394,35 +472,35 @@
             </section>
 
             <section class="cap-panel" id="cap-panel-memory" role="tabpanel" aria-labelledby="cap-tab-memory" data-panel="memory" hidden>
-              <h3>记得住偏好，也分得清边界</h3>
-              <p>长期记忆由你确认后才生效；全球、工作区与会话各有作用域。复杂任务可以拆给多个子智能体并行处理，再把结果收回汇总。</p>
+              <h3>记得住偏好，也会整理和分工</h3>
+              <p>自动发起的全局记忆先成为候选，你批准后才生效；记忆整理会合并重复、归纳主题，原始来源进入回收站且可回滚恢复。复杂任务用共享任务板拆给子智能体并行处理，再把结果收回汇总。</p>
               <div class="tool-chips" aria-label="相关工具">
                 <span class="tool-chip"><code>memory_search</code>检索记忆</span>
-                <span class="tool-chip"><code>memory_write</code>写入记忆</span>
-                <span class="tool-chip"><code>memory_propose</code>待确认候选</span>
-                <span class="tool-chip"><code>session_recall</code>跨会话摘要</span>
+                <span class="tool-chip"><code>memory_write</code>提交候选</span>
+                <span class="tool-chip"><code>memory_propose</code>全局/局域候选</span>
+                <span class="tool-chip"><code>board_create</code>共享任务板</span>
+                <span class="tool-chip"><code>board_claim</code>认领分工</span>
                 <span class="tool-chip"><code>spawn_subagent</code>派发子智能体</span>
-                <span class="tool-chip"><code>wait_subagent</code>取回结果</span>
               </div>
               <div class="flow-strip" aria-label="示例流程">
-                <span class="flow-label">一次并行协作</span>
-                <span class="flow-step"><b>记</b>用户偏好</span><span class="flow-arrow" aria-hidden="true">→</span>
-                <span class="flow-step"><b>拆</b>子任务</span><span class="flow-arrow" aria-hidden="true">→</span>
-                <span class="flow-step"><b>并</b>子智能体并行</span><span class="flow-arrow" aria-hidden="true">→</span>
-                <span class="flow-step"><b>合</b>汇总交付</span>
+                <span class="flow-label">一次记忆与协作</span>
+                <span class="flow-step"><b>提</b>全局候选</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>审</b>用户批准</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>整</b>整理合并</span><span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-step"><b>分</b>任务板并行</span>
               </div>
             </section>
 
             <section class="cap-panel" id="cap-panel-extend" role="tabpanel" aria-labelledby="cap-tab-extend" data-panel="extend" hidden>
               <h3>工具不够用，就把它变成新能力</h3>
-              <p>一个插件文件就能加新工具，技能包用来沉淀方法，MCP 连接外部服务。能力工坊里能看清当前真正可调用的工具与启用状态。</p>
+              <p>一个插件文件就能加新工具，技能包用来沉淀方法，MCP 连接外部服务；持久终端、自动电脑操作与统一设置按需开启，能力工坊里能看清当前真正可调用的工具与授权状态。</p>
               <div class="tool-chips" aria-label="相关工具">
                 <span class="tool-chip"><code>plugin_install</code>写插件</span>
                 <span class="tool-chip"><code>skill_list</code> / <code>skill_read</code>技能包</span>
                 <span class="tool-chip"><code>MCP</code>外部服务</span>
-                <span class="tool-chip"><code>tool_search</code>查参数</span>
+                <span class="tool-chip"><code>持久终端</code>复用会话</span>
+                <span class="tool-chip"><code>电脑操作</code>按应用授权</span>
                 <span class="tool-chip"><code>Git 工作树</code>隔离修改</span>
-                <span class="tool-chip"><code>本地语音</code>听写输入</span>
               </div>
               <div class="flow-strip" aria-label="示例流程">
                 <span class="flow-label">一次能力扩展</span>
@@ -454,7 +532,7 @@
             <span class="perm"><i aria-hidden="true"></i>工作区内修改</span>
             <span class="perm perm--full"><i aria-hidden="true"></i>完全权限</span>
           </div>
-          <p class="local-sub">会话、记忆、改动台账、本地语音和界面服务都留在这台电脑上。</p>
+          <p class="local-sub">会话、记忆、整理与回收记录、改动台账、本地语音、工作树和电脑操作授权都留在这台电脑上。</p>
 
           <div class="local-facts">
             <div class="local-fact"><strong>127.0.0.1</strong><span>本地界面只监听回环地址</span></div>
@@ -494,7 +572,7 @@
           <span class="section-seal" aria-hidden="true">细</span>
           <div>
             <h2 id="details-title">桌面上的小细节，<br>都是为了不打断你。</h2>
-            <p class="lede">从开口输入到后台驻留，再到输入框里的快捷操作，莜誉把常用的动作收进界面里。</p>
+            <p class="lede">从开口输入到后台驻留，再到真实页面预览、桌面应用授权和输入框里的快捷操作，莜誉把常用的动作收进界面里。</p>
           </div>
         </div>
 
@@ -544,6 +622,24 @@
             <h3>输入框里的快捷键</h3>
             <p>手动输入 @ 弹出文件抽屉，点文件把路径写回输入框；输入 / 调出指令，选中即执行，不打断输入节奏。</p>
           </article>
+
+          <article class="detail-item">
+            <div class="viz viz-preview" aria-hidden="true">
+              <div class="browser-demo">
+                <div class="browser-frame">
+                  <div class="browser-bar"><i></i><i></i><i></i><span>127.0.0.1 / 前端预览</span></div>
+                  <div class="browser-body">
+                    <span class="browser-pill ok">控制台 0 错误</span>
+                    <span class="browser-pill">桌面 / 移动视口</span>
+                    <span class="browser-pill">截图已生成</span>
+                  </div>
+                </div>
+                <div class="grant-pill"><i></i>首次操作应用：允许一次 / 始终允许 / 拒绝</div>
+              </div>
+            </div>
+            <h3>页面先验证，电脑操作先问你</h3>
+            <p>前端交付前在无头浏览器里打开、点按、看控制台并截图；自动电脑操作默认关闭，开启后首次操作某个应用仍会先弹窗请你授权。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -562,6 +658,18 @@
             <div class="faq-answer">它能读写工作区文件、执行脚本、管理后台任务，并把过程与改动记录在会话轨迹里；不只是给出建议，而是把结果落成可检查的文件。</div>
           </details>
           <details>
+            <summary>记忆会自己整理吗？</summary>
+            <div class="faq-answer">整理需要你手动触发并审核。重复记忆会被合并，相似记忆可归纳成主题；批准后会写入全局记忆，原始来源进入回收站，回滚时可以恢复。Agent、检察官和跨工作区复盘提出的全局记忆也会先进入待确认候选，被拒绝的候选进入回收站，可恢复为待审核候选。</div>
+          </details>
+          <details>
+            <summary>多个子智能体怎么协作？</summary>
+            <div class="faq-answer">在设置中开启共享任务板后，主 Agent 和所有子智能体共用一块任务板：先建任务，再派发子智能体认领并同步进展。已被认领的任务不会被抢，完成后状态和备注都会留在板上。</div>
+          </details>
+          <details>
+            <summary>它怎么复盘和修复自己的问题？</summary>
+            <div class="faq-answer">检察官在后台观察任务过程，记录异常与提醒，并生成复盘报告和修复请求；它只诊断，不直接改文件。你确认后才会启动独立的修复模式，按复现、定位、修复、自测、报告执行；跨工作区反复出现的模式也可以进入全局候选。</div>
+          </details>
+          <details>
             <summary>必须联网吗？</summary>
             <div class="faq-answer">调用模型需要按你配置的服务商联网；检索或交付若用到网络工具也会联网。文件读写、本地语音、会话记忆与改动台账都在本机完成；也可以用离线 Mock 模式先体验流程。</div>
           </details>
@@ -575,7 +683,11 @@
           </details>
           <details>
             <summary>不同项目的记忆和技能会混在一起吗？</summary>
-            <div class="faq-answer">不会按文件名硬拼。技能分全局与工作区作用域，专属技能只在所属工作区可见可读；记忆按全局、工作区、会话分层，新候选先进入待确认收件箱。角色卡只提供策略建议，真正的读写边界仍由会话权限和工作区白名单决定；需要隔离改动时，再为会话开一棵 Git 工作树。</div>
+            <div class="faq-answer">不会按文件名硬拼。技能分全局与工作区作用域，专属技能只在所属工作区可见可读；记忆按全局、工作区、会话分层，自动发起的全局记忆先进入候选等你确认，整理合并的来源可以回滚。角色卡只提供策略建议，真正的读写边界仍由会话权限和工作区白名单决定；需要隔离改动时，再为会话开一棵 Git 工作树。</div>
+          </details>
+          <details>
+            <summary>它能操作我的桌面应用吗？</summary>
+            <div class="faq-answer">自动电脑操作默认关闭，需要你在设置里开启，并且只在完全权限的主任务中可用。首次操作某个应用时会弹窗让你选择「允许一次 / 始终允许 / 拒绝」，授权按应用保存在本机；关闭功能后不会再执行桌面操作。前端页面则可以先在无头浏览器里预览和截图，不必直接碰桌面。</div>
           </details>
           <details>
             <summary>可以接自己的模型和工具吗？</summary>

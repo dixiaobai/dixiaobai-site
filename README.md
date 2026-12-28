@@ -6,8 +6,8 @@
 
 | 文件 | 作用 |
 |---|---|
-| `index.html` | 页面结构与文案（含 SEO / Open Graph 元信息） |
-| `styles.css` | 视觉与响应式样式 |
+| `index.html` | 页面结构与文案（含 SEO / Open Graph 元信息、核心机制、能力、细节与 FAQ） |
+| `styles.css` | 视觉与响应式样式（含记忆治理、检察官、任务板与浏览器预览视觉） |
 | `app.js` | 任务演示切换、能力标签页、记忆星海 Canvas 演示、命令复制 |
 | `assets/logo.png` | 品牌图标 |
 | `assets/favicon.ico` | 浏览器标签图标 |
@@ -108,5 +108,6 @@ DNS 把域名 A 记录指向服务器 IP，再用 Certbot 配 HTTPS：`certbot -
 - 配色（松墨绿 / 纸面 / 印章）与排版：改 `styles.css` 顶部 `:root` 变量
 - 首屏四个演示任务：改 `app.js` 里的 `DEMOS`
 - 记忆星海演示的数据与画布逻辑：改 `app.js` 里的 `SEA_MEMORIES` / `initMemorySea()`
-- 「核心机制」区（星海记忆 / 工作区技能隔离 / Agent 角色卡 / Git 工作树）：改 `index.html` 的 `#core` 与 `styles.css` 的 `Core mechanisms` 段
+- 「核心机制」区（星海记忆 / 工作区技能隔离 / Agent 角色卡 / Git 工作树 / 检察官与持续复盘 / 共享任务板）：改 `index.html` 的 `#core` 与 `styles.css` 的 `Core mechanisms` 段
+- 能力标签页与细节卡片（浏览器预览、电脑操作授权、记忆治理与协作）：改 `index.html` 的 `#capabilities` / `#details` 与对应样式
 - 之后如果替换品牌图，同时更新 `assets/logo.png`、`assets/favicon.ico` 与 `assets/og-cover.png`
