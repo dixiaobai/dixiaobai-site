@@ -108,6 +108,7 @@ DNS 把域名 A 记录指向服务器 IP，再用 Certbot 配 HTTPS：`certbot -
 - 配色（松墨绿 / 纸面 / 印章）与排版：改 `styles.css` 顶部 `:root` 变量
 - 首屏四个演示任务：改 `app.js` 里的 `DEMOS`
 - 记忆星海演示的数据与画布逻辑：改 `app.js` 里的 `SEA_MEMORIES` / `initMemorySea()`
-- 「核心机制」区（星海记忆 / 工作区技能隔离 / Agent 角色卡 / Git 工作树 / 检察官与持续复盘 / 共享任务板）：改 `index.html` 的 `#core` 与 `styles.css` 的 `Core mechanisms` 段
-- 能力标签页与细节卡片（浏览器预览、电脑操作授权、记忆治理与协作）：改 `index.html` 的 `#capabilities` / `#details` 与对应样式
+- 重点区「记忆会整合，检察官会复盘」：改 `index.html` 的 `#focus` 与 `styles.css` 的 `记忆与检察官重点区` 段
+- 「核心机制」区（工作区技能隔离 / Agent 角色卡 / Git 工作树 / 共享任务板）：改 `index.html` 的 `#core` 与 `styles.css` 的 `Core mechanisms` 段
+- 能力标签页、细节卡片与收尾介绍（浏览器预览、电脑操作授权、记忆治理与协作）：改 `index.html` 的 `#capabilities` / `#details` / `#about` 与对应样式
 - 之后如果替换品牌图，同时更新 `assets/logo.png`、`assets/favicon.ico` 与 `assets/og-cover.png`

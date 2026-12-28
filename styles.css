@@ -753,11 +753,10 @@ code, kbd { font-family: var(--mono); }
   background: rgba(251, 253, 252, .74);
 }
 .core-memory,
-.core-worktree,
-.core-inspector { grid-column: span 7; }
+.core-worktree { grid-column: span 7; }
 .core-skills,
-.core-roles,
 .core-board { grid-column: span 5; }
+.core-roles { grid-column: span 7; }
 .core-copy { min-width: 0; }
 .core-kicker {
   display: inline-flex;
@@ -824,6 +823,33 @@ code, kbd { font-family: var(--mono); }
   color: var(--brand-deep);
   font-size: .72rem;
 }
+
+/* 记忆与检察官重点区 */
+.focus { padding-top: 96px; }
+.focus .section-head { margin-bottom: 38px; }
+.focus-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.focus-stack .core-card { width: 100%; }
+.focus-stack .core-memory .core-copy { padding: 36px 24px 36px 36px; }
+.focus-stack .core-inspector {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  padding: 0;
+  align-items: stretch;
+}
+.focus-stack .core-inspector .core-copy {
+  align-self: center;
+  max-width: none;
+  padding: 36px 24px 36px 36px;
+}
+.focus-stack .core-inspector .inspector-visual {
+  align-self: center;
+  margin: 18px;
+}
+.focus-stack .core-inspector .inspector-visual:first-child { margin: 18px; }
 
 /* 记忆星海 */
 .core-memory,
@@ -2148,6 +2174,46 @@ code, kbd { font-family: var(--mono); }
 .steps p { margin: 0; color: rgba(238, 250, 245, .62); font-size: .83rem; line-height: 1.75; }
 .steps code { background: rgba(142, 224, 199, .1); color: #b7efdd; }
 .start-panel { display: flex; flex-direction: column; gap: 16px; }
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(230, 250, 242, .13);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .035);
+}
+.about-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(230, 250, 242, .12);
+}
+.about-row:first-child { padding-top: 0; }
+.about-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.about-row .seal {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(142, 224, 199, .5);
+  border-radius: 6px;
+  color: #b7efdd;
+  font: 700 .74rem/1 var(--serif);
+  transform: rotate(-2deg);
+}
+.about-row strong { display: block; margin-bottom: 3px; color: #f4fcf8; font-size: .88rem; font-weight: 600; }
+.about-row p { margin: 0; color: rgba(238, 250, 245, .62); font-size: .8rem; line-height: 1.75; }
+.about-note {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed rgba(142, 224, 199, .28);
+  border-radius: 10px;
+  color: rgba(238, 250, 245, .6);
+  font-size: .76rem;
+  line-height: 1.75;
+}
 .terminal {
   overflow: hidden;
   border: 1px solid rgba(230, 250, 242, .16);
@@ -2293,6 +2359,9 @@ code, kbd { font-family: var(--mono); }
   .nav-cta { margin-left: auto; }
   .core-skills,
   .core-roles { grid-column: span 12; }
+  .focus-stack .core-inspector { grid-template-columns: 1fr; }
+  .focus-stack .core-inspector .core-copy { padding: 28px 24px 18px; }
+  .focus-stack .core-inspector .inspector-visual { margin: 0 18px 18px; }
   .cap-shell { grid-template-columns: 1fr; }
   .cap-tabs { flex-direction: row; overflow-x: auto; padding: 8px; }
   .cap-tab { flex: 0 0 auto; grid-template-columns: 26px auto; padding: 8px 10px; }
@@ -2323,7 +2392,8 @@ code, kbd { font-family: var(--mono); }
   .core-card { padding: 26px 24px; border-radius: 16px; }
   .core-card.core-memory { padding: 0; }
   .core-memory { grid-template-columns: 1fr; }
-  .core-memory .core-copy { padding: 26px 24px 22px; }
+  .core-memory .core-copy,
+  .focus-stack .core-memory .core-copy { padding: 26px 24px 22px; }
   .sea-stage {
     min-height: 340px;
     border-top: 1px solid rgba(142, 224, 199, .14);
@@ -2364,7 +2434,8 @@ code, kbd { font-family: var(--mono); }
   .core { padding-top: 68px; }
   .core-card { padding: 24px 20px; }
   .core-card.core-memory { padding: 0; }
-  .core-memory .core-copy { padding: 24px 20px 20px; }
+  .core-memory .core-copy,
+  .focus-stack .core-memory .core-copy { padding: 24px 20px 20px; }
   .sea-stage { min-height: 320px; }
   .sea-meta { left: 16px; right: 16px; top: 14px; }
   .sea-toolbar { left: 12px; right: 12px; bottom: 12px; }
