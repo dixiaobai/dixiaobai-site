@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>莜誉 youyu-agent — 本地智能体工作台</title>
-  <meta name="description" content="莜誉是一个运行在本机的智能体工作台：读写文件、运行代码、真实浏览器预览、共享任务板分工；记忆候选先审核，记忆可整理合并与回收站恢复，数据留在你的电脑里；它自己开发的《海克斯闯关》也可以在线试玩。">
+  <meta name="description" content="莜誉是一个运行在本机的智能体工作台：读写文件、运行代码、真实浏览器预览、共享任务板分工；检察官实时盯场纠偏、每日复盘并提炼技能，经你确认后进入修复模式；记忆候选先审核、自我整理提纯并可回滚；数据留在你的电脑里。">
   <meta name="theme-color" content="#eef5f1">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="莜誉 youyu-agent — 本地智能体工作台">
-  <meta property="og:description" content="你的电脑里，住着一个会自己造工具、也会整理记忆的 Agent。">
+  <meta property="og:description" content="你的电脑里，住着一个会自己造工具、自己复盘修复、自己整理记忆的本地 Agent。">
   <meta property="og:image" content="https://dixiaobai.com/assets/og-cover.png">
   <meta property="og:url" content="https://dixiaobai.com/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://dixiaobai.com/">
-  <link rel="stylesheet" href="styles.css?v=20261228c">
+  <link rel="stylesheet" href="styles.css?v=20261228d">
 </head>
 <body id="top">
   <header class="site-header">
@@ -46,7 +46,7 @@
         <div class="hero-copy">
           <span class="hero-stamp">运行在你的电脑里</span>
           <h1 id="hero-title">你的电脑里，<br>住着一个会<br>自己造工具的 Agent。</h1>
-          <p class="hero-lede">莜誉是一个本地智能体工作台。读文件、写代码、查资料、管任务；记忆会整理合并并经过你的审核，检察官会复盘问题并提交修复请求；复杂任务能分给子智能体和共享任务板。</p>
+          <p class="hero-lede">莜誉是一个本地智能体工作台：读文件、写代码、查资料、管任务，复杂任务分给子智能体和共享任务板。检察官会实时盯场、主动纠偏、每日复盘并提炼技能；记忆会自己整理提纯，先审核再沉淀，随时可回滚。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#capabilities">看看它能做什么</a>
             <a class="btn btn-game" href="games/hextech-trial/" target="_blank" rel="noopener">试玩小游戏 <span aria-hidden="true">↗</span></a>
@@ -142,8 +142,8 @@
               <span class="tube-label">上下文</span>
             </div>
 
-            <span class="float-tag float-tag-a" aria-hidden="true">检察官复盘</span>
-            <span class="float-tag float-tag-b" aria-hidden="true">记忆整合</span>
+            <span class="float-tag float-tag-a" aria-hidden="true">检察官盯场</span>
+            <span class="float-tag float-tag-b" aria-hidden="true">记忆自整理</span>
             <span class="float-tag float-tag-c" aria-hidden="true">共享任务板</span>
           </div>
         </div>
@@ -190,26 +190,53 @@
         <div class="section-head">
           <span class="section-seal" aria-hidden="true">重</span>
           <div>
-            <h2 id="focus-title">记忆会整合，<br>检察官会复盘。</h2>
-            <p class="lede">这是莜誉近期最重要的两条链路：让记忆在审核后沉淀、合并、可回滚；让问题被看见、被记录，再由你决定是否交给修复模式。</p>
+            <h2 id="focus-title">检察官实时盯场，<br>记忆自己整理提纯。</h2>
+            <p class="lede">检察官在任务进行中实时观察，思维绕圈、多轮工具失败会主动插话提醒；每天复盘、提炼技能，经你确认后进入修复模式。记忆候选先审核，长期记忆自己合并、归纳、提纯，合并结果可回滚。</p>
           </div>
         </div>
+
+        <div class="focus-points" aria-label="检察官与记忆的核心能力">
+          <article class="focus-point">
+            <span class="point-seal" aria-hidden="true">盯</span>
+            <strong>实时盯场纠偏</strong>
+            <p>思维打转、重复失败时，主动给运行中的 Agent 插话提醒，不必等你发现死循环。</p>
+          </article>
+          <article class="focus-point">
+            <span class="point-seal" aria-hidden="true">盘</span>
+            <strong>每日复盘提技</strong>
+            <p>汇总当天问题与工具缺陷，把有效做法提炼成技能、规则或修复请求。</p>
+          </article>
+          <article class="focus-point">
+            <span class="point-seal" aria-hidden="true">修</span>
+            <strong>确认后进入修复模式</strong>
+            <p>按“复现 → 定位 → 修复 → 自测 → 报告”修改 Agent 的思维或代码，不自己批准自己。</p>
+          </article>
+          <article class="focus-point">
+            <span class="point-seal" aria-hidden="true">忆</span>
+            <strong>记忆自我整理</strong>
+            <p>候选先审核；重复自动合并、相似归纳成主题，写回星海，来源进回收站，可完整回滚。</p>
+          </article>
+        </div>
+
         <div class="focus-stack">
           <!-- 记忆星海 -->
           <article class="core-card core-memory">
             <div class="core-copy">
-              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">忆</span>记忆星海</span>
-              <h3>记忆不是列表，<br>是一片能看见联系的星海。</h3>
-              <p>每条长期记忆是一颗星，类型、标签和相互联系画成星座。左键平移、右键旋转、滚轮缩放；点一颗星，就打开它的记忆卡片。</p>
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">忆</span>记忆与星海 · 自我整理</span>
+              <h3>记忆不用你手动归档，<br>它会自己整理、提纯。</h3>
+              <p>工作区记忆跟着项目走，跨工作区经验先进入全局候选；你批准后写入长期记忆星海。重复和相似记忆会自己合并、归纳，结果写回星图，来源进入回收站，回滚时完整恢复。</p>
+              <div class="focus-flow" aria-label="记忆自我整理流程">
+                <span>候选提出</span><i aria-hidden="true">→</i><span>你审核</span><i aria-hidden="true">→</i><span>合并 / 归纳</span><i aria-hidden="true">→</i><span>写入星海</span><i aria-hidden="true">→</i><span>可回滚</span>
+              </div>
               <ul class="core-list">
-                <li><strong>候选先审核</strong>：Agent、检察官和跨工作区复盘提出的全局记忆先进入独立候选区，批准后才写入全局记忆；被拒绝的候选进入回收站。</li>
-                <li><strong>记忆会整理</strong>：重复记忆自动合并，相似记忆可归纳成主题；合并结果写回全局记忆，原始来源进入回收站，回滚时完整恢复。</li>
-                <li><strong>七种类型与联系</strong>：事实、偏好、事件、洞察、摘要、产物、规则；支持标签、联系、编辑与删除，筛选时命中星会点亮，其余淡出。</li>
+                <li><strong>分级沉淀</strong>：Agent 和检察官在任务中发现的偏好、规则与经验，会请求写入工作区记忆；值得跨项目保留的再进入全局候选，批准后才生效。</li>
+                <li><strong>自我整理提纯</strong>：重复条目自动合并，相似记忆归纳成主题或洞察；合并结果写回长期记忆，原始来源进入回收站，回滚时完整恢复。</li>
+                <li><strong>看得见的星海</strong>：事实、偏好、事件、洞察、摘要、产物、规则七种类型与联系；筛选点亮命中星，点星查看卡片，支持编辑、删除与恢复。</li>
               </ul>
             </div>
             <div class="sea-stage">
               <canvas id="memory-sea-demo" role="img" aria-label="记忆星海交互演示：星点代表长期记忆，连线代表记忆之间的联系。可拖动视角并点击星点查看示例记忆卡片。"></canvas>
-              <div class="sea-meta" aria-hidden="true"><span><i></i>长期记忆星图</span><span>16 条示例记忆</span></div>
+              <div class="sea-meta" aria-hidden="true"><span><i></i>长期记忆星图 · 自我整理</span><span>16 条示例 · 可回滚</span></div>
               <div class="sea-toolbar">
                 <span>左键平移 · 右键旋转 · 滚轮缩放</span>
                 <button type="button" id="sea-sample">看一颗星</button>
@@ -229,38 +256,39 @@
           <!-- 检察官与持续复盘 -->
           <article class="core-card core-inspector">
             <div class="core-copy">
-              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">检</span>检察官与持续复盘</span>
-              <h3>它不直接动手，<br>负责看见问题、提出修复。</h3>
-              <p>检察官在后台观察任务过程，记录异常与提醒，生成复盘报告和修复请求；真正修复前，由你确认并进入独立的修复模式。</p>
+              <span class="core-kicker"><span class="mini-seal" aria-hidden="true">检</span>检察官 · 实时盯场与每日复盘</span>
+              <h3>它不直接抢方向盘，<br>但会一直盯场、纠偏、复盘。</h3>
+              <p>任务运行时，检察官实时观察 Agent 的思考与工具调用；发现思维打转、重复失败或遗漏验收，会主动插话提醒。每天汇总问题、提炼技能；需要修 Agent 时只提交请求，由你决定是否进入修复模式。</p>
               <ul class="core-list">
-                <li><strong>诊断与修复分离</strong>：检察官只诊断和提交请求；修复模式按“复现 → 修复 → 自测 → 报告”执行，不批准自己的修复。</li>
+                <li><strong>实时纠偏</strong>：同一文件反复读、多轮工具调用失败或思考绕圈时，主动向运行中的 Agent 插入告知；提醒不强制打断，也不会覆盖你的指令。</li>
+                <li><strong>每日复盘 + 技能提取</strong>：汇总当天的问题模式与工具缺陷，把有效做法沉淀成技能、规则或记忆候选，等你确认后再生效。</li>
+                <li><strong>诊断与修复分离</strong>：检察官只诊断、记录并提交修复请求；确认后由主 Agent 的修复模式按“复现 → 定位 → 修复 → 自测 → 报告”修改思维、提示词、技能或代码，并给出风险与回滚说明。</li>
                 <li><strong>跨工作区复盘</strong>：反复出现的失败模式与共同经验进入全局候选，低风险候选可在工作区试用，指标变差时自动回滚。</li>
-                <li><strong>代码库记忆与验收</strong>：沉淀技术栈、项目约定和交付检查清单，任务收尾前按检查项核对。</li>
               </ul>
             </div>
             <div class="inspector-visual" aria-hidden="true">
               <div class="insp-head">
                 <span class="insp-seal">检</span>
-                <div><strong>今日复盘</strong><small>只诊断，不直接改文件</small></div>
-                <span class="insp-tag">3 条待看</span>
+                <div><strong>检察官 · 正在盯场</strong><small>观察 → 提醒 → 复盘 → 修复请求</small></div>
+                <span class="insp-tag">运行中</span>
+              </div>
+              <div class="insp-row insp-row--live">
+                <span class="insp-dot insp-dot--ok"></span>
+                <div><strong>已插入实时纠偏</strong><small>连续 4 次工具调用失败 · 提醒先核对参数再重试</small></div>
+                <em>实时</em>
               </div>
               <div class="insp-row">
                 <span class="insp-dot insp-dot--warn"></span>
-                <div><strong>重复读取同一文件</strong><small>同类调用 ×4 · 建议先查改动台账</small></div>
-                <em>已记录</em>
-              </div>
-              <div class="insp-row">
-                <span class="insp-dot insp-dot--ok"></span>
-                <div><strong>跨工作区反复失败</strong><small>2 个工作区出现参数校验失败</small></div>
-                <em>全局候选</em>
+                <div><strong>每日复盘已汇总</strong><small>工具类问题 7 项 → 2 条技能候选、1 条修复请求</small></div>
+                <em>待审核</em>
               </div>
               <div class="insp-row insp-row--pending">
                 <span class="insp-dot"></span>
-                <div><strong>交付前漏掉验收检查</strong><small>已生成修复请求，等待确认</small></div>
+                <div><strong>修复模式等待确认</strong><small>复现 → 修复 → 自测 → 报告；不批准自己的修复</small></div>
                 <em>待确认</em>
               </div>
               <div class="insp-foot">
-                <span>已勾选 1 项</span>
+                <span>今日复盘 · 2 个技能候选待审核</span>
                 <b>启动修复模式 →</b>
               </div>
             </div>
@@ -436,7 +464,7 @@
             </button>
             <button type="button" class="cap-tab" role="tab" id="cap-tab-memory" aria-controls="cap-panel-memory" aria-selected="false" data-cap="memory" tabindex="-1">
               <span class="tab-seal" aria-hidden="true">记</span>
-              <span class="tab-copy"><strong>记忆与协作</strong><small>记得住，也分得清</small></span>
+              <span class="tab-copy"><strong>记忆与协作</strong><small>会整理，也会分工</small></span>
             </button>
             <button type="button" class="cap-tab" role="tab" id="cap-tab-extend" aria-controls="cap-panel-extend" aria-selected="false" data-cap="extend" tabindex="-1">
               <span class="tab-seal" aria-hidden="true">扩</span>
@@ -489,8 +517,8 @@
             </section>
 
             <section class="cap-panel" id="cap-panel-memory" role="tabpanel" aria-labelledby="cap-tab-memory" data-panel="memory" hidden>
-              <h3>记得住偏好，也会整理和分工</h3>
-              <p>自动发起的全局记忆先成为候选，你批准后才生效；记忆整理会合并重复、归纳主题，原始来源进入回收站且可回滚恢复。复杂任务用共享任务板拆给子智能体并行处理，再把结果收回汇总。</p>
+              <h3>记得住偏好，会自己整理和分工</h3>
+              <p>自动发起的全局记忆先成为候选，你批准后才生效；莜誉会自己分析并合并重复、归纳主题，经你确认后写回长期记忆，原始来源进入回收站且可回滚恢复。复杂任务用共享任务板拆给子智能体并行处理，再把结果收回汇总。</p>
               <div class="tool-chips" aria-label="相关工具">
                 <span class="tool-chip"><code>memory_search</code>检索记忆</span>
                 <span class="tool-chip"><code>memory_write</code>提交候选</span>
@@ -715,7 +743,7 @@
           </details>
           <details>
             <summary>记忆会自己整理吗？</summary>
-            <div class="faq-answer">整理需要你手动触发并审核。重复记忆会被合并，相似记忆可归纳成主题；批准后会写入全局记忆，原始来源进入回收站，回滚时可以恢复。Agent、检察官和跨工作区复盘提出的全局记忆也会先进入待确认候选，被拒绝的候选进入回收站，可恢复为待审核候选。</div>
+            <div class="faq-answer">会。你在全局记忆页发起整理后，莜誉会自己分析并生成合并与归纳候选：重复记忆合并，相似记忆归纳成主题或洞察；经你审核批准后写回长期记忆星海，原始来源进入回收站，回滚时完整恢复。Agent、检察官和跨工作区复盘提出的全局记忆也会先进入独立候选区，被拒绝的候选进入回收站，可恢复为待审核候选。</div>
           </details>
           <details>
             <summary>多个子智能体怎么协作？</summary>
@@ -723,7 +751,7 @@
           </details>
           <details>
             <summary>它怎么复盘和修复自己的问题？</summary>
-            <div class="faq-answer">检察官在后台观察任务过程，记录异常与提醒，并生成复盘报告和修复请求；它只诊断，不直接改文件。你确认后才会启动独立的修复模式，按复现、定位、修复、自测、报告执行；跨工作区反复出现的模式也可以进入全局候选。</div>
+            <div class="faq-answer">检察官在任务进行中实时观察思考与工具调用；遇到思维绕圈、重复读取、多轮工具调用失败或遗漏验收，会主动向运行中的 Agent 插入提醒。它记录异常、生成每日复盘和技能/规则候选，并提交修复请求；它只诊断，不直接改文件。你确认后才会启动独立的修复模式，按复现、定位、修复、自测、报告执行，由主 Agent 修改思维、提示词、技能或代码；跨工作区反复出现的模式也可以进入全局候选。</div>
           </details>
           <details>
             <summary>必须联网吗？</summary>
@@ -768,7 +796,7 @@
         <div class="start-copy">
           <span class="section-seal section-seal--light" aria-hidden="true">记</span>
           <h2 id="about-title">把复杂留给系统，<br>把决定留给你。</h2>
-          <p>莜誉正在持续打磨：记忆在审核后沉淀，整理合并可以回滚；检察官只负责观察、复盘和提交修复请求，是否启动修复仍由你决定。</p>
+          <p>莜誉正在持续打磨：记忆会自己整理提纯，审核后沉淀、合并可回滚；检察官实时盯场纠偏、每日复盘并提炼技能，只提交修复请求，是否启动修复仍由你决定。</p>
         </div>
 
         <div class="start-panel">
@@ -776,15 +804,15 @@
             <div class="about-row">
               <span class="seal" aria-hidden="true">忆</span>
               <div>
-                <strong>记忆先审核，再整合</strong>
-                <p>全局记忆先进入独立候选区；整理时合并重复、归纳主题，原始来源进入回收站，可随时回滚恢复。</p>
+                <strong>记忆先审核，再自己整理</strong>
+                <p>候选批准后进入长期记忆；重复自动合并、相似归纳成主题，原始来源进入回收站，可随时回滚恢复。</p>
               </div>
             </div>
             <div class="about-row">
               <span class="seal" aria-hidden="true">检</span>
               <div>
-                <strong>检察官只诊断，不越权</strong>
-                <p>复盘报告与修复请求由你确认；修复模式独立执行，完成后输出修复报告和风险说明。</p>
+                <strong>检察官盯场，但不越权</strong>
+                <p>实时纠偏、每日复盘、提炼技能；修复请求由你确认，修复模式独立执行并输出报告与风险说明。</p>
               </div>
             </div>
             <div class="about-row">
@@ -821,6 +849,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261228c" defer></script>
+  <script src="app.js?v=20261228d" defer></script>
 </body>
 </html>

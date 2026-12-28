@@ -837,7 +837,70 @@ code, kbd { font-family: var(--mono); }
 
 /* 记忆与检察官重点区 */
 .focus { padding-top: 96px; }
-.focus .section-head { margin-bottom: 38px; }
+.focus .section-head { margin-bottom: 32px; }
+.focus-points {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--line);
+}
+.focus-point {
+  min-width: 0;
+  padding: 20px 20px 22px;
+  background: rgba(251, 253, 252, .92);
+}
+.point-seal {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1.5px solid rgba(28, 122, 100, .55);
+  border-radius: 7px;
+  background: rgba(28, 122, 100, .07);
+  color: var(--brand-deep);
+  font: 700 .88rem/1 var(--serif);
+  transform: rotate(-2deg);
+}
+.focus-point strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font: 700 1rem/1.4 var(--serif);
+  letter-spacing: .01em;
+}
+.focus-point p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .78rem;
+  line-height: 1.75;
+}
+.focus-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 2px;
+}
+.focus-flow span {
+  padding: 4px 9px;
+  border: 1px solid rgba(142, 224, 199, .26);
+  border-radius: 999px;
+  background: rgba(142, 224, 199, .08);
+  color: #d8f5ec;
+  font-size: .68rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.focus-flow i {
+  color: rgba(142, 224, 199, .55);
+  font-size: .68rem;
+  font-style: normal;
+}
 .focus-stack {
   display: flex;
   flex-direction: column;
@@ -1331,6 +1394,11 @@ code, kbd { font-family: var(--mono); }
 }
 .insp-dot--warn { background: #f0c77e; }
 .insp-dot--ok { background: var(--mint); }
+.insp-row--live {
+  border-color: rgba(142, 224, 199, .36);
+  background: rgba(28, 122, 100, .22);
+}
+.insp-row--live em { color: var(--mint); }
 .insp-row--pending { border-style: dashed; }
 .insp-foot {
   display: flex;
@@ -2505,6 +2573,7 @@ code, kbd { font-family: var(--mono); }
   .core-skills,
   .core-roles { grid-column: span 6; }
   .core-board { grid-column: span 12; }
+  .focus-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .manifesto-grid { padding: 82px 0 78px; }
   .principles { max-width: 42rem; }
   .faq-grid { grid-template-columns: 1fr; gap: 34px; }
@@ -2570,6 +2639,15 @@ code, kbd { font-family: var(--mono); }
   .manifesto-grid { padding: 68px 0 64px; }
   .manifesto-lead h2 { margin: 16px 0 18px; }
   .core-card { padding: 26px 24px; border-radius: 16px; }
+  .focus .section-head { margin-bottom: 26px; }
+  .focus-points { margin-bottom: 14px; border-radius: 14px; }
+  .focus-point { padding: 14px 12px 16px; }
+  .point-seal { width: 26px; height: 26px; margin-bottom: 9px; font-size: .78rem; }
+  .focus-point strong { margin-bottom: 4px; font-size: .86rem; }
+  .focus-point p { font-size: .72rem; line-height: 1.65; }
+  .focus-flow { gap: 4px; margin-top: 12px; }
+  .focus-flow span { padding: 3px 7px; font-size: .64rem; }
+  .focus-flow i { font-size: .62rem; }
   .core-card.core-memory { padding: 0; }
   .core-memory { grid-template-columns: 1fr; }
   .core-memory .core-copy,

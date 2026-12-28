@@ -109,7 +109,7 @@ DNS 把域名 A 记录指向服务器 IP，再用 Certbot 配 HTTPS：`certbot -
 - 配色（松墨绿 / 纸面 / 印章）与排版：改 `styles.css` 顶部 `:root` 变量
 - 首屏四个演示任务：改 `app.js` 里的 `DEMOS`
 - 记忆星海演示的数据与画布逻辑：改 `app.js` 里的 `SEA_MEMORIES` / `initMemorySea()`
-- 重点区「记忆会整合，检察官会复盘」：改 `index.html` 的 `#focus` 与 `styles.css` 的 `记忆与检察官重点区` 段
+- 重点区「检察官实时盯场，记忆自己整理提纯」：改 `index.html` 的 `#focus` 与 `styles.css` 的 `记忆与检察官重点区` 段
 - 「核心机制」区（工作区技能隔离 / Agent 角色卡 / Git 工作树 / 共享任务板）：改 `index.html` 的 `#core` 与 `styles.css` 的 `Core mechanisms` 段
 - 能力标签页、细节卡片与收尾介绍（浏览器预览、电脑操作授权、记忆治理与协作）：改 `index.html` 的 `#capabilities` / `#details` / `#about` 与对应样式
 - Agent 小游戏展示区与试玩入口：改 `index.html` 的 `#game`、`styles.css` 的 `Agent-made game` 段；小游戏本体位于 `games/hextech-trial/`
