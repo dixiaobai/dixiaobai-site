@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>海克斯闯关</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- 战斗 HUD -->
+  <div id="hud" class="hud" hidden>
+    <div class="hud-top">
+      <div class="hud-left">
+        <div id="stageLabel" class="hud-pill">第 1/12 关</div>
+        <div id="waveLabel" class="hud-pill">波次 1/3</div>
+        <div id="enemyCount" class="hud-pill hud-pill-enemy">剩余敌人 0</div>
+      </div>
+      <div class="hud-center">
+        <div id="playerHpWrap" class="hpbar-wrap">
+          <div class="hpbar-label">生命 <span id="hpText">1000 / 1000</span></div>
+          <div class="hpbar"><i id="hpFill" class="hpbar-fill"></i></div>
+        </div>
+        <div id="bossBarWrap" class="hpbar-wrap bossbar" hidden>
+          <div class="boss-head">
+            <div id="bossBadge" class="boss-badge">守</div>
+            <div class="boss-head-main">
+              <div class="hpbar-label" id="bossName">Boss</div>
+              <div id="bossPhasePips" class="boss-pips"><i class="on"></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="boss-hp">
+            <div class="hpbar boss"><i id="bossFill" class="hpbar-fill"></i></div>
+            <div id="bossSegs" class="boss-marks"></div>
+          </div>
+          <div class="boss-sub">
+            <div class="boss-mini"><span>破韧</span><div class="mini-bar"><i id="bossPoiseFill" class="mini-fill poise"></i></div></div>
+            <div class="boss-mini" id="bossShieldWrap" hidden><span>护盾</span><div class="mini-bar"><i id="bossShieldFill" class="mini-fill shield"></i></div></div>
+          </div>
+          <div class="boss-cast" id="bossCast" hidden>
+            <span id="bossCastName">读条</span>
+            <div class="cast-bar"><i id="bossCastFill"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="muteBtn" class="hud-btn" type="button" title="静音 (M)">🔊</button>
+        <button id="pauseBtn" class="hud-btn" type="button" title="暂停 (Esc)">⏸</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="char-panel">
+        <div id="charAv" class="char-av"></div>
+        <div class="char-meta">
+          <div class="char-meta-top"><span id="charHbName">岚 · 星刃剑士</span><span id="charEnText">能量 0/100</span></div>
+          <div class="cp-bar"><i id="cpHpFill" class="cp-fill hp"></i></div>
+          <div class="cp-bar"><i id="cpEnFill" class="cp-fill en"></i></div>
+        </div>
+      </div>
+      <div class="hud-mid">
+        <div id="skillBar" class="skill-bar"></div>
+        <div class="hud-mid-row">
+          <div class="dash-box">
+            <span class="dash-label">冲刺</span>
+            <div class="dash-bar"><i id="dashFill" class="dash-fill"></i></div>
+            <span id="dashText">就绪</span>
+          </div>
+          <div class="overload-box" id="overloadBox">
+            <span class="dash-label">过载</span>
+            <div class="dash-bar overload-bar"><i id="overloadFill" class="dash-fill overload-fill"></i></div>
+            <span id="overloadText">0%</span>
+          </div>
+        </div>
+      </div>
+      <div id="cardIcons" class="card-icons"></div>
+    </div>
+
+    <!-- 触屏操作：仅在触屏或窄屏设备显示 -->
+    <div id="touchControls" class="touch-controls" aria-label="触屏操作">
+      <div id="touchStick" class="touch-stick" role="group" aria-label="移动摇杆">
+        <span class="touch-stick-ring" aria-hidden="true"></span>
+        <span id="touchKnob" class="touch-knob" aria-hidden="true"></span>
+        <span class="touch-stick-label" aria-hidden="true">移动</span>
+      </div>
+      <div class="touch-actions">
+        <button id="touchDash" class="touch-act touch-act--dash" type="button" aria-label="冲刺">
+          <b>冲刺</b><small id="touchDashText">就绪</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 星域环境词缀横幅 -->
+  <div id="envBanner" class="env-banner" hidden></div>
+
+  <!-- 星界解说员字幕条 -->
+  <div id="commentator" class="commentator" hidden></div>
+
+  <!-- 卡牌悬停详情 -->
+  <div id="cardTip" class="card-tip" hidden></div>
+
+  <!-- 技能悬停说明 -->
+  <div id="skillTip" class="card-tip" hidden></div>
+
+  <!-- 开始页 -->
+  <div id="startScreen" class="screen start-screen">
+    <div class="start-inner">
+      <div class="sigil">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8be9ff" />
+              <stop offset="50%" stop-color="#b48bff" />
+              <stop offset="100%" stop-color="#ffd76a" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="url(#sg)" stroke-width="2" opacity="0.85" />
+          <circle cx="100" cy="100" r="64" fill="none" stroke="url(#sg)" stroke-width="1.5" opacity="0.7" />
+          <polygon points="100,26 164,137 36,137" fill="none" stroke="url(#sg)" stroke-width="1.8" opacity="0.9" />
+          <polygon points="100,174 36,63 164,63" fill="none" stroke="url(#sg)" stroke-width="1.8" opacity="0.55" />
+          <circle cx="100" cy="100" r="18" fill="url(#sg)" opacity="0.9" />
+        </svg>
+      </div>
+      <h1 class="game-title">海克斯闯关</h1>
+      <p class="game-sub">十二道试炼 · 三选一构筑 · 让海克斯之力层层叠加</p>
+      <button id="startBtn" class="btn btn-primary btn-lg" type="button">开始试炼</button>
+      <div class="start-help">
+        <div class="help-item"><b>WASD / 方向键 / 摇杆</b> 移动</div>
+        <div class="help-item"><b>空格 / 冲刺键</b> 冲刺闪避（3 秒冷却）</div>
+        <div class="help-item"><b>Q / E / R / 技能键</b> 释放主动技能</div>
+        <div class="help-item"><b>点击卡牌 / 1·2·3</b> 选择海克斯卡</div>
+        <div class="help-item"><b>Esc / P / 暂停键</b> 暂停 · M 静音</div>
+        <div class="help-item"><b>自动攻击</b> 角色自动攻击范围内最近敌人</div>
+      </div>
+      <div class="mode-row" id="modeRow">
+        <button id="modeNormal" class="btn btn-ghost btn-sm mode-btn active" type="button" data-mode="normal">标准试炼</button>
+        <button id="modeEndless" class="btn btn-ghost btn-sm mode-btn" type="button" data-mode="endless">无尽模式</button>
+        <button id="modeDaily" class="btn btn-ghost btn-sm mode-btn" type="button" data-mode="daily">每日挑战</button>
+        <button id="codexBtn" class="btn btn-ghost btn-sm" type="button">卡牌图鉴</button>
+      </div>
+      <div id="bestRecord" class="best-record">历史最高：尚未通关</div>
+      <div id="startRecord" class="record-card"></div>
+    </div>
+  </div>
+
+  <!-- 角色选择界面 -->
+  <div id="charScreen" class="screen char-screen" hidden>
+    <div class="char-inner">
+      <div class="card-screen-head">
+        <h2>选择你的英雄</h2>
+        <p class="card-screen-sub">每个角色拥有不同的普攻形态、基础属性与 Q / E / R 主动技能</p>
+      </div>
+      <div id="charRow" class="char-row"></div>
+      <div class="char-foot">
+        <button id="charBackBtn" class="btn btn-ghost" type="button">返回</button>
+        <span id="charHint" class="char-hint">当前模式：标准试炼</span>
+        <button id="charConfirmBtn" class="btn btn-primary btn-lg" type="button">选择并开始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 选卡界面 -->
+  <div id="cardScreen" class="screen card-screen" hidden>
+    <div class="card-screen-head">
+      <h2 id="cardScreenTitle">第 1 关通过 · 选择一张海克斯卡</h2>
+      <p class="card-screen-sub">点击卡牌或按 1 / 2 / 3 选择，效果永久叠加</p>
+    </div>
+    <div id="cardRow" class="card-row"></div>
+    <div id="cardForgeRow" class="forge-row" hidden></div>
+    <div class="card-screen-foot">
+      <div id="buildSummary" class="build-summary">构筑：尚未选择</div>
+      <div class="foot-actions">
+        <button id="forgeBtn" class="btn btn-ghost" type="button" hidden>海克斯熔炉</button>
+        <button id="rerollBtn" class="btn btn-ghost" type="button">重选卡牌（剩余 1 次）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 暂停界面 -->
+  <div id="pauseScreen" class="screen pause-screen" hidden>
+    <div class="pause-box">
+      <h2>已暂停</h2>
+      <p class="card-screen-sub">按 Esc / P 或点击下方按钮继续</p>
+      <div id="pauseStats" class="pause-stats"></div>
+      <div id="pauseBuild" class="pause-build"></div>
+      <div id="pauseForge" class="forge-row" hidden></div>
+      <div class="pause-actions">
+        <button id="resumeBtn" class="btn btn-primary" type="button">继续试炼</button>
+        <button id="forgePauseBtn" class="btn btn-ghost" type="button" hidden>海克斯熔炉</button>
+        <button id="quitBtn" class="btn btn-ghost" type="button">放弃本局</button>
+        <button id="homePauseBtn" class="btn btn-ghost" type="button">返回主页面</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 海克斯奇遇房界面 -->
+  <div id="encounterScreen" class="screen encounter-screen" hidden>
+    <div class="encounter-box">
+      <h2 id="encounterTitle">海克斯奇遇</h2>
+      <p id="encounterDesc" class="card-screen-sub"></p>
+      <div id="encounterOptions" class="encounter-options"></div>
+    </div>
+  </div>
+
+  <!-- 奖励结算弹窗：展示获得内容，点确认后再进入下一关 -->
+  <div id="rewardScreen" class="screen reward-screen" hidden>
+    <div class="reward-box">
+      <h2 id="rewardTitle">获得奖励</h2>
+      <p id="rewardSub" class="card-screen-sub"></p>
+      <div id="rewardList" class="reward-list"></div>
+      <button id="rewardConfirmBtn" class="btn btn-primary btn-lg" type="button">确认并继续</button>
+    </div>
+  </div>
+
+  <!-- 敌方海克斯反向选卡 -->
+  <div id="enemyCardScreen" class="screen card-screen" hidden>
+    <div class="card-screen-head">
+      <h2 id="enemyCardTitle">给敌人选一张海克斯卡</h2>
+      <p class="card-screen-sub">敌人会因此变强，但通关后额外奖励一张卡</p>
+    </div>
+    <div id="enemyCardRow" class="card-row"></div>
+  </div>
+
+  <!-- 卡牌图鉴 -->
+  <div id="codexScreen" class="screen codex-screen" hidden>
+    <div class="codex-box">
+      <div class="panel-head"><h2>卡牌图鉴</h2><button id="codexClose" class="btn btn-ghost btn-sm" type="button">关闭</button></div>
+      <div id="codexBody" class="codex-body"></div>
+    </div>
+  </div>
+
+  <!-- 结算界面 -->
+  <div id="resultScreen" class="screen result-screen" hidden>
+    <div class="result-box">
+      <h2 id="resultTitle">试炼完成</h2>
+      <p id="resultSub" class="card-screen-sub"></p>
+      <div id="resultStats" class="result-stats"></div>
+      <div id="resultCards" class="result-cards"></div>
+      <div id="resultTitleBadge" class="result-title-badge" hidden></div>
+      <div class="result-actions">
+        <button id="restartBtn" class="btn btn-primary btn-lg" type="button">再来一局</button>
+        <button id="judgeBtn" class="btn btn-ghost btn-lg" type="button" hidden>挑战隐藏 Boss：海克斯裁判官</button>
+        <button id="copyResultBtn" class="btn btn-ghost btn-lg" type="button" hidden>复制战绩</button>
+        <button id="homeResultBtn" class="btn btn-ghost btn-lg" type="button">返回主页面</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

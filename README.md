@@ -12,6 +12,7 @@
 | `assets/logo.png` | 品牌图标 |
 | `assets/favicon.ico` | 浏览器标签图标 |
 | `assets/og-cover.png` | 1200×630 社交分享封面 |
+| `games/hextech-trial/` | 莜誉开发的纯前端小游戏《海克斯闯关》（`index.html` / `style.css` / `game.js` / `preview.png`） |
 | `_headers` | Cloudflare Pages / Netlify 可识别的安全与缓存响应头 |
 | `.nojekyll` | GitHub Pages 原样发布 |
 | `robots.txt` | 允许搜索引擎收录 |
@@ -111,4 +112,5 @@ DNS 把域名 A 记录指向服务器 IP，再用 Certbot 配 HTTPS：`certbot -
 - 重点区「记忆会整合，检察官会复盘」：改 `index.html` 的 `#focus` 与 `styles.css` 的 `记忆与检察官重点区` 段
 - 「核心机制」区（工作区技能隔离 / Agent 角色卡 / Git 工作树 / 共享任务板）：改 `index.html` 的 `#core` 与 `styles.css` 的 `Core mechanisms` 段
 - 能力标签页、细节卡片与收尾介绍（浏览器预览、电脑操作授权、记忆治理与协作）：改 `index.html` 的 `#capabilities` / `#details` / `#about` 与对应样式
+- Agent 小游戏展示区与试玩入口：改 `index.html` 的 `#game`、`styles.css` 的 `Agent-made game` 段；小游戏本体位于 `games/hextech-trial/`
 - 之后如果替换品牌图，同时更新 `assets/logo.png`、`assets/favicon.ico` 与 `assets/og-cover.png`
